@@ -114,6 +114,13 @@ blockquote cite { display: block; font-style: normal; font-family: var(--sans); 
 
 /* --- form --- */
 form.contact { max-width: 560px; }
+.contact-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: start; }
+@media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; gap: 36px; } }
+@media (max-width: 600px) {
+  .nav-in { padding: 14px 16px; gap: 10px; }
+  .nav-brand { font-size: 14px; }
+  .nav-links { gap: 11px; font-size: 11.5px; letter-spacing: 0.04em; }
+}
 .field { margin-bottom: 16px; }
 .field label { display: block; font-family: var(--sans); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
 .field input, .field textarea {
@@ -123,6 +130,7 @@ form.contact { max-width: 560px; }
 .field input:focus, .field textarea:focus { outline: 2px solid var(--wine); outline-offset: 1px; border-color: var(--wine); }
 .field textarea { min-height: 130px; resize: vertical; }
 .form-note { font-family: var(--sans); font-size: 12.5px; color: var(--ink-soft); margin-top: 10px; max-width: 560px; }
+.form-note a { white-space: nowrap; }
 
 /* --- map --- */
 .map-frame { border: 1px solid var(--ink); border-radius: 3px; padding: 8px; background: var(--paper-deep); max-width: 720px; }

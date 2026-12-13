@@ -67,8 +67,9 @@
   </div>
 
   <section aria-labelledby="contact-form">
-    <div class="wrap">
-      <form class="contact" method="post" action="/contact">
+    <div class="wrap contact-grid">
+      <div>
+      <form class="contact" id="contact-form" method="post" action="/contact">
         <div class="field">
           <label for="f-name">Your name</label>
           <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120">
@@ -88,22 +89,21 @@
         <button class="btn wine" type="submit">Send the note</button>
         <p class="form-note">Your note goes straight to the shop&rsquo;s inbox. See our <a href="/privacy">privacy page</a> for what&rsquo;s collected.</p>
       </form>
-    </div>
-  </section>
-
-  <section aria-labelledby="find-us" style="padding-top:8px">
-    <div class="wrap">
+      </div>
+      <div>
       <h2 id="find-us">Find us</h2>
       <p>
         <strong>Epilogue Books &amp; Wine</strong><br>
         21 Summer St, Natick, MA 01760<br>
         Ground floor of the Summer Street building, directly across from TCAN.<br>
-        <a href="tel:+17814450828">781-445-0828</a> · <a href="mailto:info@epiloguebooksandwine.com">info@epiloguebooksandwine.com</a>
+        <a href="tel:+17814450828">781-445-0828</a><br>
+        <a href="mailto:info@epiloguebooksandwine.com">info@epiloguebooksandwine.com</a>
       </p>
       <div class="map-frame" style="margin-top:20px">
         <iframe title="Map showing Epilogue Books &amp; Wine at 21 Summer St, Natick, MA 01760" src="https://www.google.com/maps?q=21+Summer+St,+Natick,+MA+01760&amp;output=embed"></iframe>
       </div>
       <p class="form-note" style="margin-top:14px">Hours: Mon/Tue/Thu/Fri/Sat/Sun 11–5 lunch, dinners 5–9 (Thu–Sat until 11). Wednesday: closed. Full table on the <a href="/wine-bar">wine bar page</a>.</p>
+      </div>
     </div>
   </section>
 </main>
