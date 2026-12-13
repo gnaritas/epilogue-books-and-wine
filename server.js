@@ -93,18 +93,17 @@ function serveStatic(req, res) {
   if (!file.startsWith(PUB)) { res.writeHead(403); return res.end("forbidden"); }
   fs.readFile(file, (err, data) => {
     if (err) {
-      if (urlPath === "/") file = path.join(PUB, "404.html");
-      else {
-        const clean = (req.url || "/").split("?")[0];
-        const back = encodeURIComponent(clean.length > 200 ? "/" : clean);
-        res.writeHead(302, { Location: `/404?r=${back}` }); return res.end();
-      }
+      file = path.join(PUB, "404.html");
+      try { data = fs.readFileSync(file); } catch (e) { res.writeHead(404); return res.end("not found"); }
     }
     fs.stat(file, (stErr, st) => {
       if (stErr || !st.isFile()) {
-        const clean = (req.url || "/").split("?")[0];
-        const back = encodeURIComponent(clean.length > 200 ? "/" : clean);
-        res.writeHead(302, { Location: `/404?r=${back}` }); return res.end();
+        // true 404 status for unknown paths (render-sweep gate expected-404-status; lane 302->/404 convention retired here)
+        try { data = fs.readFileSync(path.join(PUB, "404.html")); st = fs.statSync(path.join(PUB, "404.html")); }
+        catch (e) { res.writeHead(404); return res.end("not found"); }
+        const mime = "text/html; charset=utf-8";
+        res.writeHead(404, { "Content-Type": mime, "Cache-Control": "no-cache", "X-Robots-Tag": "noindex, nofollow", "Content-Length": data.length });
+        return res.end(req.method === "HEAD" ? undefined : data);
       }
       const etag = `"${st.mtimeMs.toString(16)}-${st.size.toString(16)}"`;
       const mime = path.extname(file) === ".html" ? "text/html; charset=utf-8" : (ASSETS[path.extname(file)] || "application/octet-stream");
