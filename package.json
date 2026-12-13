@@ -1,0 +1,7 @@
+{
+  "name": "epilogue-books-and-wine",
+  "version": "1.0.0",
+  "description": "Epilogue Books & Wine — Natick MA — demo site (static public/ + stdlib node server)",
+  "private": true,
+  "engines": { "node": ">=18" }
+}
